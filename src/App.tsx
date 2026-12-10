@@ -60,6 +60,37 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const pageUrl = window.location.origin + window.location.pathname;
+    const ogImageUrl = new URL('/assets/aistudio/image_7eea187c.png', window.location.origin).href;
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = pageUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = pageUrl;
+
+    const ogImage = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+    if (ogImage) {
+      ogImage.content = ogImageUrl;
+    }
+
+    const twitterImage = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
+    if (twitterImage) {
+      twitterImage.content = ogImageUrl;
+    }
+  }, []);
+
   const handleCopyAddress = async () => {
     try {
       await navigator.clipboard.writeText(STORE_INFO.fullAddress);
@@ -102,7 +133,7 @@ export default function App() {
                     Gazipaşa, Antalya · Toptan ve Perakende Giyim · {STORE_INFO.domain}
                   </p>
                   <h1 className="mt-5 max-w-xl font-display text-[clamp(2.5rem,4.3vw,3.9rem)] font-semibold leading-[1.06] tracking-tight text-[#16212C] [text-wrap:balance]">
-                    Gazipaşa&apos;da Kadın, Erkek ve Çocuk Giyimin Güvenilir Adresi
+                    Gazipaşa&apos;da Kadın, Erkek Giyim ve Tuhafiyenin Güvenilir Adresi
                   </h1>
                   <p className="mt-6 max-w-lg text-base leading-relaxed text-[#516072]">
                     {STORE_INFO.fullTitle}, İstiklal Mahallesi Rasih Kaplan Caddesi&apos;ndeki
@@ -212,7 +243,7 @@ export default function App() {
             <div>
               <p className="text-xs font-medium text-[#516072]">Ürün Kategorileri · Sezon Seçkisi</p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#16212C] sm:text-4xl [text-wrap:balance]">
-                Kadın, Erkek ve Çocuk Giyim Koleksiyonları
+                Kadın, Erkek Giyim ve Tuhafiye Koleksiyonları
               </h2>
             </div>
 
@@ -344,8 +375,8 @@ export default function App() {
                   </h2>
                   <p className="mt-5 text-base leading-relaxed text-[#516072]">
                     İster günlük gardırobunuzu yenilemek için mağazamızı ziyaret edin, ister
-                    işletmeniz için sezonluk seri tedarik planlayın; kadın, erkek ve çocuk giyim
-                    gruplarında doğrudan mağaza stoğumuzla hizmet veriyoruz.
+                    işletmeniz için sezonluk seri tedarik planlayın; kadın giyim, erkek giyim ve
+                    tuhafiye gruplarında doğrudan mağaza stoğumuzla hizmet veriyoruz.
                   </p>
 
                   <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[#E2E6EC] pt-8 sm:grid-cols-2">
@@ -354,8 +385,9 @@ export default function App() {
                         01. Perakende Satış
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#516072]">
-                        Kadın, erkek ve çocuk reyonlarında doğrudan inceleme, kredi ve banka kartı
-                        ile ödeme kolaylığı ve tekerlekli sandalyeye uygun otopark erişimi.
+                        Kadın, erkek giyim ve tuhafiye reyonlarında doğrudan inceleme, kredi ve
+                        banka kartı ile ödeme kolaylığı ve tekerlekli sandalyeye uygun otopark
+                        erişimi.
                       </p>
                     </div>
                     <div>
