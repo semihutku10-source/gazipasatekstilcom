@@ -1,0 +1,6 @@
+{
+  "name": "Gazipaşa Tekstil",
+  "description": "Gazipaşa Tekstil (Toptan ve Perakende) — Antalya Gazipaşa'da kadın, erkek ve çocuk giyim koleksiyonları, toptan tedarik ve mağaza iletişim bilgileri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
